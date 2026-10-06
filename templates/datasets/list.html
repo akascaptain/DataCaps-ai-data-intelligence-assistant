@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dataset Management | AI BI Assistant
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     DATASET PAGE HEADER
+========================== -->
+
+<section class="dataset-page-header">
+
+    <div>
+        <p class="dashboard-label">
+            DATA MANAGEMENT
+        </p>
+
+        <h1>
+            Dataset Management
+        </h1>
+
+        <p class="dataset-page-description">
+            Manage and organize your business datasets.
+        </p>
+    </div>
+
+    <div>
+        <a href="{% url 'dataset_upload' %}" class="primary-button">
+            + Upload Dataset
+        </a>
+    </div>
+
+</section>
+
+
+<!-- =========================
+     DATASET LIST SECTION
+========================== -->
+
+<section class="dataset-management-card">
+
+    <div class="card-header">
+        <div>
+            <h2>
+                Your Datasets
+            </h2>
+
+            <p>
+                All datasets uploaded to the system.
+            </p>
+        </div>
+    </div>
+
+
+    {% if datasets %}
+
+        <div class="dataset-table-wrapper">
+
+            <table class="dataset-table">
+
+                <thead>
+                    <tr>
+                        <th>Dataset</th>
+                        <th>File</th>
+                        <th>Status</th>
+                        <th>Uploaded</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for dataset in datasets %}
+
+                        <tr>
+
+                            <td>
+                                <div class="table-dataset-name">
+                                    {{ dataset.name }}
+                                </div>
+                            </td>
+
+                            <td>
+                                {{ dataset.file.name }}
+                            </td>
+
+                            <td>
+                                <span class="dataset-status">
+                                    {{ dataset.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ dataset.uploaded_at|date:"M d, Y, g:i a" }}
+                            </td>
+
+                            <td>
+                                <div class="dataset-actions">
+
+                                    <a href="{% url 'dataset_detail' dataset.id %}"
+                                       class="dataset-action view-action">
+                                        View
+                                    </a>
+
+                                    <a href="{% url 'dataset_delete' dataset.id %}"
+                                       class="dataset-action delete-action">
+                                        Delete
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <!-- =========================
+             EMPTY STATE
+        ========================== -->
+
+        <div class="dataset-empty-state">
+
+            <div class="dataset-empty-icon">
+                📂
+            </div>
+
+            <h3>
+                No datasets yet
+            </h3>
+
+            <p>
+                Upload your first CSV or Excel dataset to get started.
+            </p>
+
+            <a href="{% url 'dataset_upload' %}" class="primary-button">
+                + Upload Dataset
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

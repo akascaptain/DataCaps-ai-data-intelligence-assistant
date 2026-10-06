@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Dashboard | AI BI Assistant
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =========================
+     DASHBOARD HEADER
+========================== -->
+
+<section class="dashboard-header">
+
+    <div>
+
+        <p class="dashboard-label">
+            BUSINESS INTELLIGENCE
+        </p>
+
+        <h1>
+            Welcome back, {{ user_name }} 👋
+        </h1>
+
+        <p class="dashboard-description">
+            Here's an overview of your business data and analytics.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-action">
+
+        <a href="{% url 'dataset_upload' %}" class="primary-button">
+            + Upload Dataset
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- here was hard code for sample  -->
+
+
+<section class="kpi-grid">
+
+    {% include 'components/kpi_card.html' with title='Total Datasets' value=dataset_count icon='DB' description='Datasets available' %}
+
+
+    {% include 'components/kpi_card.html' with title='Total Records' value=record_count icon='#' description='Data records processed' %}
+
+
+    {% include 'components/kpi_card.html' with title='Reports Generated' value=report_count icon='R' description='Business reports' %}
+
+</section>
+
+
+
+<!-- =========================
+     MAIN DASHBOARD GRID
+========================== -->
+
+<section class="dashboard-grid">
+
+
+    <!-- =========================
+         ANALYTICS OVERVIEW
+    ========================== -->
+
+    <div class="dashboard-card analytics-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    Analytics Overview
+                </h2>
+
+                <p>
+                    Your business analytics will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-placeholder">
+
+            <div class="chart-placeholder-content">
+
+                <div class="chart-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Analytics Visualization
+                </h3>
+
+                <p>
+                    Charts and business insights will be displayed here
+                    once your datasets are processed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         RECENT DATASETS
+    ========================== -->
+
+    <div class="dashboard-card recent-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    Recent Datasets
+                </h2>
+
+                <p>
+                    Recently added business data
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dataset-list">
+
+            {% for dataset in datasets %}
+
+                <div class="dataset-item">
+
+                    <div class="dataset-info">
+
+                        <div class="dataset-name">
+                            {{ dataset.name }}
+                        </div>
+
+                        <div class="dataset-meta">
+                            {{ dataset.file.name|default:"Dataset file" }} · Recently added
+                        </div>
+
+                    </div>
+
+                    <span class="dataset-status">
+                        {{ dataset.status }}
+                    </span>
+
+                </div>
+
+            {% empty %}
+            
+                <div class="empty-state">
+                    <p>No datasets available yet.</p>
+
+                    <p>
+                        Upload your first dataset to get started.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <a href="{% url 'datasets-home' %}" class="view-all">
+            View all datasets →
+        </a>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     QUICK ACTIONS
+========================== -->
+
+<section class="quick-actions">
+
+    <div class="section-heading">
+
+        <h2>
+            Quick Actions
+        </h2>
+
+        <p>
+            Start working with your business data.
+        </p>
+
+    </div>
+
+
+    
+   <!-- here was hard code for sample-->
+
+
+
+<div class="quick-action-grid">
+
+    {% include 'components/quick_action_card.html' with url=upload_url icon='↑' title='Upload Dataset' description='Add a new CSV or Excel dataset.' %}       
+
+
+    {% include 'components/quick_action_card.html' with url='#' icon='📈' title='Explore Analytics' description='Analyze your business data.' %}
+
+
+    {% include 'components/quick_action_card.html' with url='#' icon='AI' title='Ask AI Assistant' description='Get AI-powered business insights.' %}
+
+
+</div>
+
+</section>
+
+
+{% endblock %}

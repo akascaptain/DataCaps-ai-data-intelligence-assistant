@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        AI BI Assistant
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<!-- for reusability of code we have used components -->
+
+<body>
+
+        <!-- NAVBAR WAS HERE BEFORE IN OLD CODE  -->
+        <!-- Update 1: Include the navbar component here -->
+
+        {% include 'components/navbar.html' %}
+
+
+
+    <!-- =========================
+         MAIN APPLICATION LAYOUT
+    ========================== -->
+
+    <div class="app-layout">
+
+
+        <!-- SIDEBAR WAS HERE BEFORE IN OLD CODE  -->
+        <!-- Update 2: Include the sidebar component here -->
+
+        {% include 'components/sidebar.html' %}
+
+
+        
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+
+</body>
+
+</html>

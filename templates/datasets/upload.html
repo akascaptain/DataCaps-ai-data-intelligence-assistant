@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Upload Dataset | AI BI Assistant
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div>
+        <p class="dashboard-label">DATA MANAGEMENT</p>
+
+        <h1>Upload Dataset</h1>
+
+        <p class="dashboard-description">
+            Upload a CSV or Excel dataset to start analyzing your business data.
+        </p>
+    </div>
+</section>
+
+<section class="upload-card">
+
+    <div class="card-header">
+        <h2>Dataset Information</h2>
+
+        <p>
+            Provide a name and select your dataset file.
+        </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">
+                Dataset Name
+            </label>
+
+            {{ form.name }}
+
+            {% if form.name.errors %}
+                <div class="field-error">
+                    {{ form.name.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.file.id_for_label }}">
+                Dataset File
+            </label>
+
+            {{ form.file }}
+
+            <p class="form-help">
+                Supported formats: CSV, XLS, XLSX
+            </p>
+
+            {% if form.file.errors %}
+                <div class="field-error">
+                    {{ form.file.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{% url 'datasets-home' %}" class="secondary-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-button">
+                Upload Dataset
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

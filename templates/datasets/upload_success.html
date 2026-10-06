@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Upload Successful | AI BI Assistant
+{% endblock %}
+
+{% block content %}
+
+<h1>Dataset Uploaded Successfully</h1>
+
+<p>
+    Your dataset has been uploaded successfully.
+</p>
+
+<a href="{% url 'dataset_upload' %}">
+    Upload another dataset
+</a>
+
+{% endblock %}

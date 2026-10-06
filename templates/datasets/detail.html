@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ dataset.name }} | AI BI Assistant
+{% endblock %}
+
+{% block content %}
+
+<section class="dataset-page-header">
+
+    <div>
+        <p class="dashboard-label">
+            DATASET DETAILS
+        </p>
+
+        <h1>
+            {{ dataset.name }}
+        </h1>
+
+        <p class="dataset-page-description">
+            View information about this dataset.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="dataset-management-card">
+
+    <div class="card-header">
+        <h2>Dataset Information</h2>
+        <p>Basic information about the uploaded dataset.</p>
+    </div>
+
+    <div class="dataset-detail-list">
+
+        <div class="dataset-detail-row">
+            <strong>Name</strong>
+            <span>{{ dataset.name }}</span>
+        </div>
+
+        <div class="dataset-detail-row">
+            <strong>File</strong>
+            <span>{{ dataset.file.name }}</span>
+        </div>
+
+        <div class="dataset-detail-row">
+            <strong>Status</strong>
+            <span class="dataset-status">
+                {{ dataset.status }}
+            </span>
+        </div>
+
+        <div class="dataset-detail-row">
+            <strong>Uploaded</strong>
+            <span>
+                {{ dataset.uploaded_at|date:"M d, Y, g:i a" }}
+            </span>
+        </div>
+
+    </div>
+
+    <div class="dataset-detail-actions">
+
+        <a href="{% url 'datasets-home' %}" class="primary-button">
+            ← Back to Datasets
+        </a>
+
+        <a href="{% url 'dataset_delete' dataset.id %}"
+           class="dataset-action delete-action">
+            Delete Dataset
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
